@@ -31,6 +31,12 @@ struct StudioView: View {
     @State private var showCharacterPicker = false
     @State private var previewCharacterID = 16
     @State private var initialized = false
+    @StateObject private var session = BLESessionViewModel()
+    @State private var gotchiText = "0"
+
+    private var gotchiPoints: UInt32 {
+        UInt32(min(max(Int(gotchiText) ?? 0, 0), 99_999))
+    }
 
     private var slotCount: Int {
         switch mode {
@@ -57,6 +63,9 @@ struct StudioView: View {
     var body: some View {
         GeometryReader { geometry in
         VStack(alignment: .leading, spacing: 10) {
+            BLEPanel(session: session, defaultFlow: .download)
+            sendBar
+
             HStack(spacing: 12) {
                 Picker("", selection: Binding(get: { mode }, set: { selectMode($0) })) {
                     ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
@@ -142,6 +151,59 @@ struct StudioView: View {
         }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    // MARK: - Gửi thẳng lên máy (tích hợp vào khung Connect)
+
+    private var sendBar: some View {
+        HStack(spacing: 8) {
+            Text(state.t("Gửi vật phẩm đang sửa:", "Send current item:"))
+                .font(.callout.bold())
+            Text("Gotchi Points").foregroundStyle(.secondary)
+            TextField("0", text: $gotchiText)
+                .textFieldStyle(.roundedBorder)
+                .frame(width: 76)
+                .multilineTextAlignment(.trailing)
+                .font(.system(.body, design: .monospaced))
+            ForEach(["0", "1000", "10000", "99999"], id: \.self) { preset in
+                Button(preset) { gotchiText = preset }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+            }
+            Spacer(minLength: 8)
+            Button {
+                sendCurrentItem()
+            } label: {
+                Label(state.t("Gửi lên máy", "Send to Device"), systemImage: "paperplane.fill")
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(!state.device.isConnected || session.isBusy)
+            .onHover { hovering in
+                session.hoveredFlow = hovering ? .download : nil
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Color(nsColor: .controlBackgroundColor))
+        .clipShape(RoundedRectangle(cornerRadius: 9))
+        .overlay(RoundedRectangle(cornerRadius: 9).stroke(Color.secondary.opacity(0.18)))
+    }
+
+    private func sendCurrentItem() {
+        guard let file = makeTamagoFile() else { return }
+        let data = file.compile()
+        let points = gotchiPoints
+        session.run(flow: .download) {
+            let ok = await state.flows.sendItem(itemData: data, gotchiPoints: points)
+            if ok {
+                return (state.t("Đã gửi vật phẩm!", "Item sent successfully!"), nil)
+            }
+            let msg = state.t(
+                "Không gửi được vật phẩm — kiểm tra kết nối BLE và đặt máy ở Connection → App → Download rồi bấm Thử lại.",
+                "Failed to send item — check BLE connection and keep Tamagotchi at Connection → App → Download, then Retry."
+            )
+            return (state.t("Gửi vật phẩm thất bại.", "Failed to send the item."), msg)
+        }
     }
 
     // MARK: - Pager các slot

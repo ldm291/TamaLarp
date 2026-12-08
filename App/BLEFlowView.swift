@@ -139,8 +139,8 @@ struct BLEPanel: View {
             VStack(alignment: .leading, spacing: 2) {
                 instructionLine(
                     path: "Connection → App → Download",
-                    purpose: state.t("để chuyển vật phẩm (luồng Send Item ở Catalogue)",
-                                     "to transfer items (Catalogue Send Item)"),
+                    purpose: state.t("để chuyển vật phẩm (luồng Send Item ở Catalogue & Studio)",
+                                     "to transfer items (Catalogue & Studio Send Item)"),
                     isBold: hl == .download
                 )
                 instructionLine(

@@ -44,24 +44,31 @@ struct CustomCharacterView: View {
         GeometryReader { geometry in
             let uiScale = CGFloat(state.interfaceScale.rawValue)
             let usableWidth = max(820, geometry.size.width - 32)
+            let columnHeight = min(560, max(380, geometry.size.height * 0.62))
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(alignment: .top, spacing: 12) {
                         VStack(alignment: .leading, spacing: 8) {
                             workflowStep(1, title: state.t("Tạo nhân vật", "Build your character"), detail: state.t("Nhập sheet và cấu hình template.", "Import a sheet and configure the template."))
                             ScrollView(.vertical) { controlColumn.padding(3) }
-                                .frame(height: min(560, max(380, geometry.size.height * 0.62)))
+                                .frame(height: columnHeight)
                         }
-                        .frame(width: usableWidth * 0.38)
+                        .frame(width: usableWidth * 0.30)
                         VStack(alignment: .leading, spacing: 8) {
                             workflowStep(2, title: state.t("Xem trước", "Preview"), detail: state.t("Kiểm tra nhân vật và từng pose.", "Review the character and its poses."))
                             ScrollView(.vertical) { previewColumn.padding(3) }
-                                .frame(height: min(560, max(380, geometry.size.height * 0.62)))
+                                .frame(height: columnHeight)
                         }
                         .frame(maxWidth: .infinity)
+                        VStack(alignment: .leading, spacing: 8) {
+                            workflowStep(3, title: state.t("Thư viện pose", "Pose library"), detail: state.t("Chọn pose để xem trước hoặc chỉnh sửa.", "Select a pose to preview or edit."))
+                            poseLibraryColumn
+                                .frame(height: columnHeight)
+                        }
+                        .frame(width: usableWidth * 0.30)
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        workflowStep(3, title: state.t("Gửi đến Tamagotchi", "Send it to your Tamagotchi"), detail: state.t("Lưu nhân vật rồi mở bước gửi trong Marriage.", "Save this character and continue to the send flow in Marriage."))
+                        workflowStep(4, title: state.t("Gửi đến Tamagotchi", "Send it to your Tamagotchi"), detail: state.t("Lưu nhân vật rồi mở bước gửi trong Marriage.", "Save this character and continue to the send flow in Marriage."))
                         HStack {
                             Text(state.t("Nhân vật sẽ được lưu vào Library trước khi chuyển sang bước gửi.", "The character is saved to your Library before continuing to the send flow."))
                                 .foregroundStyle(.secondary)
@@ -77,11 +84,6 @@ struct CustomCharacterView: View {
                         .padding(12)
                         .background(Color(nsColor: .controlBackgroundColor))
                         .clipShape(RoundedRectangle(cornerRadius: 10))
-                    }
-                    VStack(alignment: .leading, spacing: 8) {
-                        workflowStep(4, title: state.t("Thư viện pose", "Pose library"), detail: state.t("Chọn pose để xem trước hoặc chỉnh sửa.", "Select a pose to preview or edit."))
-                        poseLibraryColumn
-                            .frame(minHeight: 220, maxHeight: 430)
                     }
                 }
                 .frame(maxWidth: 1600)
