@@ -81,3 +81,7 @@ Sources/MyMeetsMac/
   Resources/Assets/            Bundled character and item assets
   Resources/Template/          Character-part text files and the 51-pose template sheet
 ```
+
+## Full source package
+
+The complete project source and bundled item/character resources are available in [`TamaLarp-Source.zip`](TamaLarp-Source.zip). The archive excludes local build caches, generated app bundles, and game ROM files.
