@@ -11,6 +11,10 @@ TamaLarp is a macOS app for Tamagotchi Meets/On workflows. It combines item tran
 - **Library** — browse the bundled item and character assets.
 - **Pixel editor** — draw, fill, erase, pick colors, move and transform layers, zoom and pan the canvas, and undo or redo edits.
 - **BLE diagnostics** — timestamped logs and a save-log action in the Bluetooth panel.
+![Uploading Screenshot 2026-12-09 at 21.25.50.png…]()
+<img width="1097" height="750" alt="Screenshot 2026-12-09 at 21 25 26" src="https://github.com/user-attachments/assets/8ad3fbe1-ddf0-404b-9915-ecdc5ddcd6b2" />
+<img width="1096" height="740" alt="Screenshot 2026-12-09 at 21 22 33" src="https://github.com/user-attachments/assets/b5df1e62-4f12-477c-9433-57b39e615fdc" />
+<img width="1129" height="739" alt="image" src="https://github.com/user-attachments/assets/2c179dba-a7d7-48e2-b4c8-411344618b9e" />
 
 ## Build on macOS
 
