@@ -1,15 +1,12 @@
 name: Build and publish release
-
 on:
   push:
     branches: [main]
-
 permissions:
   contents: write
-
 jobs:
   release:
-    if: contains(github.event.head_commit.message, 'TamaLarp 1.1.35')
+    if: contains(github.event.head_commit.message, 'TamaLarp 1.1.37')
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,12 +14,12 @@ jobs:
         run: unzip -q TamaLarp-Source.zip
       - name: Build app packages
         working-directory: TamaLarp
-        run: APP_VERSION=1.1.35 BUILD_NUMBER=49 ./build_and_package.sh
+        run: APP_VERSION=1.1.37 BUILD_NUMBER=51 ./build_and_package.sh
       - name: Package complete source
         working-directory: TamaLarp
-        run: zip -qr dist/TamaLarp-Source.zip . -x '.git/*' '.build/*' '.cache/*' '.swiftpm/*' 'dist/*' 'work/*' 'work-cache/*' 'DerivedData/*' '.DS_Store' '*/.DS_Store'
+        run: zip -qr dist/TamaLarp-Source.zip . -x '.git/*' '.build/*' '.cache/*' '.swiftpm/*' 'dist/*' 'outputs/*' 'work/*' 'work-cache/*' 'DerivedData/*' '.DS_Store' '*/.DS_Store'
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         working-directory: TamaLarp
-        run: gh release create v1.1.35 dist/TamaLarp.dmg dist/TamaLarp.zip dist/TamaLarp-Source.zip --title 'TamaLarp 1.1.35 (build 49)' --notes 'Use cached original body-anchor pixel positions so red, blue, and cyan artwork is never mistaken for control markers. Improve Template editing responsiveness with throttled live updates and per-pose thumbnail refreshes. Add Cmd+J duplicate layer, Cmd+C copy layer, Cmd+V paste layer, and Delete remove layer shortcuts. Universal macOS app for Apple silicon and Intel, with bundled source and resources.'
+        run: gh release create v1.1.37 dist/TamaLarp.dmg dist/TamaLarp.zip dist/TamaLarp-Source.zip --title 'TamaLarp 1.1.37 (build 51)' --notes 'Remove reserved red/yellow/blue body alignment dots using the correct first-anchor coordinates, refresh stale saved workspace coordinates, and keep reserved marker colors out of template swatches. Keep newly added swatches available across frames. Display collection contents in an adaptive grid. Universal macOS app for Apple silicon and Intel, with bundled source and resources.'
