@@ -10,7 +10,7 @@ permissions:
 jobs:
   release:
     if: contains(github.event.head_commit.message, 'TamaLarp 1.1.26')
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Unpack full source
