@@ -1,0 +1,23 @@
+name: Build and publish release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: startsWith(github.event.head_commit.message, 'release: TamaLarp')
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack full source
+        run: unzip -q TamaLarp-Source.zip -d .release-source
+      - name: Build app
+        run: cd .release-source/TamaLarp && APP_VERSION=1.1.26 BUILD_NUMBER=39 ./build_and_package.sh
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.1.26 .release-source/TamaLarp/dist/TamaLarp.dmg .release-source/TamaLarp/dist/TamaLarp.zip TamaLarp-Source.zip --title "TamaLarp 1.1.26 (build 39)" --notes "macOS app release with the complete source and bundled resources."
