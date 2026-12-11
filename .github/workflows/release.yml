@@ -9,15 +9,15 @@ permissions:
 
 jobs:
   release:
-    if: contains(github.event.head_commit.message, 'TamaLarp 1.1.26')
+    if: contains(github.event.head_commit.message, 'TamaLarp 1.1.27')
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack full source
-        run: unzip -q TamaLarp-Source.zip -d .release-source
-      - name: Build app
-        run: cd .release-source/TamaLarp && APP_VERSION=1.1.26 BUILD_NUMBER=39 ./build_and_package.sh
-      - name: Publish GitHub Release
+      - name: Build app packages
+        run: APP_VERSION=1.1.27 BUILD_NUMBER=40 ./build_and_package.sh
+      - name: Package complete source
+        run: zip -qr dist/TamaLarp-Source.zip . -x '.git/*' '.build/*' '.cache/*' '.swiftpm/*' 'dist/*' 'work/*' 'work-cache/*' 'DerivedData/*' '.DS_Store' '*/.DS_Store'
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v1.1.26 .release-source/TamaLarp/dist/TamaLarp.dmg .release-source/TamaLarp/dist/TamaLarp.zip TamaLarp-Source.zip --title "TamaLarp 1.1.26 (build 39)" --notes "macOS app release with the complete source and bundled resources."
+        run: gh release create v1.1.27 dist/TamaLarp.dmg dist/TamaLarp.zip dist/TamaLarp-Source.zip --title 'TamaLarp 1.1.27 (build 40)' --notes 'Persistent template swatches, layer copy and paste between frames, larger drawing tools with visible shortcuts, and a GitHub release checker. Includes the macOS app, full source code, and bundled resources.'
